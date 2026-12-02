@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodrigo Fênix | Criação de Sites Profissionais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primaria: #2563eb;
+            --secundaria: #1e40af;
+            --destaque: #f97316;
+            --escuro: #1f2937;
+            --claro: #f9fafb;
+            --sombra: 0 4px 20px rgba(0,0,0,0.1);
+            --whatsapp: #25d366;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--escuro);
+            background-color: #fff;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primaria), var(--secundaria));
+            color: white;
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--sombra);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #bfdbfe;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 5%;
+        }
+
+        #inicio {
+            padding-top: 10rem;
+            padding-bottom: 6rem;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--escuro);
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primaria);
+        }
+
+        .destaque {
+            color: var(--destaque);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            margin: 0.5rem;
+        }
+
+        .btn-whatsapp {
+            background-color: #22c55e;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #16a34a;
+            transform: translateY(-2px);
+        }
+
+        .btn-primario {
+            background-color: var(--primaria);
+            color: white;
+        }
+
+        .btn-primario:hover {
+            background-color: var(--secundaria);
+            transform: translateY(-2px);
+        }
+
+        .destaques {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .destaque-item {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--sombra);
+        }
+
+        /* Serviços */
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .servico-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--sombra);
+            border-top: 4px solid var(--primaria);
+            transition: 0.3s;
+        }
+
+        .servico-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .preco {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--destaque);
+            margin-top: 1rem;
+        }
+
+        /* Exemplos */
+        .exemplos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .exemplo-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--sombra);
+            text-align: center;
+        }
+
+        .exemplo-card h3 {
+            color: var(--primaria);
+            margin: 1rem 0;
+        }
+
+        /* Por que eu */
+        .motivos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .motivo-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .check {
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Passos */
+        .passos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 2rem;
+        }
+
+        .passo {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .passo-numero {
+            width: 50px;
+            height: 50px;
+            background: var(--primaria);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .faq-pergunta {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contato */
+        #contato {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-radius: 16px;
+            margin-bottom: 3rem;
+        }
+
+        .contato-info {
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .contato-info p {
+            margin: 0.8rem 0;
+        }
+
+        /* Bônus */
+        .bonus {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #f59e0b;
+        }
+
+        footer {
+            background: var(--escuro);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* BOTÃO FLUTUANTE DO WHATSAPP */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: var(--whatsapp);
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-icon {
+            font-size: 32px;
+            color: white;
+        }
+
+        /* Animação de pulsar */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Responsivo */
+        @media(max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .motivos {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .whatsapp-btn {
+                width: 55px;
+                height: 55px;
+            }
+
+            .whatsapp-icon {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+<div class="whatsapp-float">
+    <a href="https://wa.me/5515996286102" target="_blank" class="whatsapp-btn" title="Falar pelo WhatsApp">
+        <span class="whatsapp-icon">💬</span>
+    </a>
+</div>
+
+<!-- Cabeçalho -->
+<header>
+    <nav>
+        <div class="logo">🔥 Rodrigo Fênix</div>
+        <div class="nav-links">
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#exemplos">Exemplos</a>
+            <a href="#como-funciona">Como Funciona</a>
+            <a href="#contato">Contato</a>
+        </div>
+    </nav>
+</header>
+
+<!-- Seção Início -->
+<section id="inicio">
+    <h1>Crio Sites que <span class="destaque">Atraem Clientes</span> e Vendem 24h!</h1>
+    <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 2rem;">
+        Olá! Eu sou o <strong>Rodrigo Fênix</strong>. Desenvolvo sites profissionais, rápidos e responsivos para o seu negócio crescer na internet.
+    </p>
+    <div>
+        <a href="https://wa.me/5515996286102" class="btn btn-whatsapp" target="_blank">💬 Falar no WhatsApp</a>
+        <a href="#servicos" class="btn btn-primario">Ver Preços</a>
+    </div>
+
+    <div class="destaques">
+        <div class="destaque-item">✅ Funciona em Celular e Computador</div>
+        <div class="destaque-item">✅ Otimizado para o Google</div>
+        <div class="destaque-item">✅ Pronto em Poucos Dias</div>
+    </div>
+</section>
+
+<!-- Serviços -->
+<section id="servicos">
+    <h2>💼 Meus Planos</h2>
+    <div class="servicos-grid">
+        <div class="servico-card">
+            <h3>🚀 Landing Page</h3>
+            <p>1 página profissional com tudo que você precisa: apresentação, serviços, formulário e contato com WhatsApp.</p>
+            <div class="preco">A partir de R$ 297</div>
+        </div>
+
+        <div class="servico-card">
+            <h3>🏢 Site Institucional</h3>
+            <p>Até 5 páginas: Sobre, Serviços, Galeria, Depoimentos, Contato e mapa de localização.</p>
+            <div class="preco">A partir de R$ 597</div>
+        </div>
+
+        <div class="servico-card">
+            <h3>🛒 Loja Virtual</h3>
+            <p>Catálogo completo, carrinho de compras, formas de pagamento e sistema de entrega.</p>
+            <div class="preco">A partir de R$ 997</div>
+        </div>
+
+        <div class="servico-card">
+            <h3>🔧 Manutenção Mensal</h3>
+            <p>Atualizações, backups, suporte técnico e pequenas alterações sempre que precisar.</p>
+            <div class="preco">R$ 90 / mês</div>
+        </div>
+    </div>
+</section>
+
+<!-- Exemplos -->
+<section id="exemplos">
+    <h2>🖼️ Exemplos de Sites que Crio</h2>
+    <div class="exemplos-grid">
+        <div class="exemplo-card">
+            <h3>🍽️ Restaurante</h3>
+            <p>Cardápio online, pedidos pelo WhatsApp, horário e localização.</p>
+        </div>
+        <div class="exemplo-card">
+            <h3>💈 Barbearia</h3>
+            <p>Galeria de trabalhos, agendamento e avaliações de clientes.</p>
+        </div>
+        <div class="exemplo-card">
+            <h3>🔧 Serviços</h3>
+            <p>Eletricista, pedreiro, técnico — mostre seus serviços e trabalhos realizados.</p>
+        </div>
+        <div class="exemplo-card">
+            <h3>🎨 Loja/Artesanato</h3>
+            <p>Produtos à venda, descrições, valores e como pedir com facilidade.</p>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: 2rem; font-size: 1.1rem;">
+        🔹 Tem outro ramo? Sem problema! Crio <strong>sob medida</strong> para o SEU negócio.
+    </p>
+</section>
+
+<!-- Por que eu -->
+<section id="por-que-eu">
+    <h2>⭐ Por que escolher o Rodrigo Fênix?</h2>
+    <div class="motivos">
+        <div class="motivo-item"><span class="check">✓</span> Explico tudo de forma simples — sem jargões técnicos</div>
+        <div class="motivo-item"><span class="check">✓</span> Cumpro o prazo combinado</div>
+        <div class="motivo-item"><span class="check">✓</span> Dou suporte após entrega — não te deixo na mão</div>
+        <div class="motivo-item"><span class="check">✓</span> Preço transparente — sem custos escondidos</div>
+        <div class="motivo-item"><span class="check">✓</span> Sites rápidos e bonitos em qualquer tela</div>
+        <div class="motivo-item"><span class="check">✓</span> Otimizados para aparecer no Google</div>
+    </div>
+</section>
+
+<!-- Como funciona -->
+<section id="como-funciona">
+    <h2>📩 Como Funciona</h2>
+    <div class="passos">
+        <div class="passo">
+            <div class="passo-numero">1</div>
+            <h4>Conversamos</h4>
+            <p>Você me conta sua ideia e objetivos</p>
+        </div>
+        <div class="passo">
+            <div class="passo-numero">2</div>
+            <h4>Proposta</h4>
+            <p>Envio valor e prazo claros</p>
+        </div>
+        <div class="passo">
+            <div class="passo-numero">3</div>
+            <h4>Criação</h4>
+            <p>Desenvolvo e mostro para você aprovar</p>
+        </div>
+        <div class="passo">
+            <div class="passo-numero">4</div>
+            <h4>No Ar! 🚀</h4>
+            <p>Seu site pronto atraindo clientes</p>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: 2rem;">⏱️ Entrega: de <strong>3 a 7 dias úteis</strong></p>
+</section>
+
+<!-- Bônus -->
+<section>
+    <div class="bonus">
+        <h3>🎁 BÔNUS EXCLUSIVO — Primeiros 5 Clientes!</h3>
+        <p>✅ Google Analytics instalado (veja quem visita seu site)</p>
+        <p>✅ 50% de desconto no 1º mês de manutenção</p>
+        <p>✅ Guia: "Como conseguir mais clientes pelo seu site"</p>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+    <h2>💬 Perguntas Frequentes</h2>
+    <div class="faq-item">
+        <div class="faq-pergunta">❓ Preciso já ter domínio e hospedagem?</div>
+        <div>Pode ter, mas se não tiver — eu te ajudo a contratar tudo, sem complicação!</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-pergunta">❓ Posso alterar o conteúdo depois?</div>
+        <div>Sim! Você mesmo pode editar ou me pedir que eu faço para você.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-pergunta">❓ O site aparece no Google?</div>
+        <div>Sim! Já entrego otimizado para os buscadores desde o início.</div>
+    </div>
+</section>
+
+<!-- Contato -->
+<section id="
